@@ -1,0 +1,43 @@
+# ============================================================================
+#  .gitignore for Terraform projects
+# ============================================================================
+
+# --- State files: contain resource IDs and sometimes SECRETS in plaintext ---
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# --- Local Terraform working directory (downloaded providers / modules) ---
+.terraform/
+.terraform.lock.hcl     # remove this line if you WANT to commit the lock file
+
+# --- Crash log ---
+crash.log
+crash.*.log
+
+# --- Override files (local overrides) ---
+*_override.tf
+*_override.tf.json
+override.tf
+override.tf.json
+
+# --- Plan outputs (may contain secrets) ---
+*.tfplan
+
+# --- IDE / editor / OS junk ---
+.idea/
+.vscode/
+.DS_Store
+*.swp
+
+# --- AWS / SSH credentials — SHOULD NEVER be in a repo ---
+*.pem
+*.key
+.aws/
+credentials
+.env
+.env.*
+
+# --- Local-only tfvars (if students want to override committed values) ---
+*.tfvars.local
+local.tfvars
